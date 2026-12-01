@@ -1,0 +1,254 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04060c; }
+    #s08-fade, .s08-shot, .s08-cam { position: absolute; inset: 0; }
+    .s08-art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #s08-page { position: absolute; left: 560px; top: 150px; width: 800px; height: 800px; font-family: "EB Garamond", serif; color: #3a2414; text-align: center; }
+    #s08-ptitle { margin-top: 90px; font-size: 54px; letter-spacing: 0.04em; }
+    #s08-pdate { font-size: 28px; font-style: italic; margin-top: 6px; color: #6a4626; }
+    #s08-verse { margin-top: 50px; font-size: 34px; line-height: 1.55; font-style: italic; }
+    .s08-line { opacity: 0; }
+    #s08-cap { position: absolute; left: 210px; top: 130px; font-family: "EB Garamond", serif; font-size: 32px; color: #f1d3a0;
+      text-transform: uppercase; letter-spacing: 0.32em; text-shadow: 0 0 18px rgba(255, 150, 60, 0.45); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <div id="s08-fade">
+      <div id="s08-a" class="s08-shot"><div id="s08-cam-a" class="s08-cam">
+        <svg class="s08-art" viewBox="0 0 1920 1080">
+          <defs>
+            <radialGradient id="s08-warm"><stop offset="0" stop-color="#ffd08a" stop-opacity=".95"/><stop offset=".3" stop-color="#ff9a3c" stop-opacity=".5"/><stop offset=".65" stop-color="#ff6a1a" stop-opacity=".14"/><stop offset="1" stop-color="#ff5a10" stop-opacity="0"/></radialGradient>
+<radialGradient id="s08-ember"><stop offset="0" stop-color="#ff9a40" stop-opacity=".7"/><stop offset=".5" stop-color="#d4501a" stop-opacity=".22"/><stop offset="1" stop-color="#a0300a" stop-opacity="0"/></radialGradient>
+<radialGradient id="s08-cool"><stop offset="0" stop-color="#bcd3f5" stop-opacity=".55"/><stop offset=".5" stop-color="#6f8fc4" stop-opacity=".16"/><stop offset="1" stop-color="#3a5a90" stop-opacity="0"/></radialGradient>
+<radialGradient id="s08-spill" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb35c" stop-opacity=".75"/><stop offset=".6" stop-color="#ff8a33" stop-opacity=".15"/><stop offset="1" stop-color="#ff7a20" stop-opacity="0"/></radialGradient>
+<linearGradient id="s08-pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe1a0"/><stop offset=".6" stop-color="#ffb04a"/><stop offset="1" stop-color="#e2741e"/></linearGradient>
+<linearGradient id="s08-snowcap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bad6"/><stop offset="1" stop-color="#4e6286"/></linearGradient>
+<filter id="s08-b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="s08-b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="s08-b40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+
+            <radialGradient id="s08-desk" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#3a2416"/><stop offset=".6" stop-color="#160e0a"/><stop offset="1" stop-color="#050404"/></radialGradient>
+            <radialGradient id="s08-paper" cx="70%" cy="30%" r="90%"><stop offset="0" stop-color="#f1dfb8"/><stop offset=".7" stop-color="#c9a877"/><stop offset="1" stop-color="#8a6a42"/></radialGradient>
+            <linearGradient id="s08-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#ffc35a"/><stop offset="1" stop-color="#fff3d0"/></linearGradient>
+            <radialGradient id="s08-sky" cx="60%" cy="40%" r="85%"><stop offset="0" stop-color="#26395e"/><stop offset=".5" stop-color="#0e182c"/><stop offset="1" stop-color="#04060c"/></radialGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#s08-desk)" />
+          <path d="M540,140 L1380,120 L1400,960 L560,980 Z" fill="#0b0705" opacity=".6" />
+          <path d="M560,130 L1370,118 L1384,950 L548,962 Z" fill="url(#s08-paper)" />
+          <rect x="1520" y="560" width="44" height="300" fill="#e9d6ae" />
+          <path id="s08-cf" d="M1542,556 C1528,538 1531,508 1542,484 C1553,508 1556,538 1542,556 Z" fill="url(#s08-flame)" />
+          <path d="M380,900 C420,700 470,560 520,470" stroke="#e8e0cf" stroke-width="7" fill="none" />
+          <path d="M520,470 C480,520 450,600 430,700 C470,620 500,540 520,470 Z" fill="#d9d0bf" />
+          <g style="mix-blend-mode: screen"><circle id="s08-cg" cx="1542" cy="520" r="900" fill="url(#s08-warm)" opacity=".75" /></g>
+        </svg>
+        <div id="s08-page">
+          <div id="s08-ptitle">A Visit from St. Nicholas</div>
+          <div id="s08-pdate">Troy Sentinel, 1823</div>
+          <div id="s08-verse">
+            <div class="s08-line">'Twas the night before Christmas,</div>
+            <div class="s08-line">when all through the house</div>
+            <div class="s08-line">Not a creature was stirring,</div>
+            <div class="s08-line">not even a mouse...</div>
+          </div>
+        </div>
+      </div></div>
+      <div id="s08-b" class="s08-shot"><div id="s08-cam-b" class="s08-cam">
+        <svg class="s08-art" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+          <rect width="1920" height="1080" fill="url(#s08-sky)" />
+          <g id="s08-stars"></g>
+          <circle cx="1180" cy="380" r="480" fill="url(#s08-cool)" />
+          <circle cx="1180" cy="380" r="210" fill="#e8ebee" />
+          <g id="s08-team"></g>
+          <g id="s08-town"></g>
+          <g id="s08-glows" style="mix-blend-mode: screen"></g>
+        </svg>
+      </div></div>
+      <div id="s08-cap">1823 &middot; A Visit from St. Nicholas</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const P = "s08";
+// Shared drawing helpers, inlined into every scene by tools/build.py.
+// Everything is seeded, so every render draws the same picture.
+const NS = "http://www.w3.org/2000/svg";
+const $ = (s) => document.querySelector(s);
+function rng(seed) {
+  let s = (seed * 2654435761) >>> 0 || 1;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+function el(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+// Fire / candle flicker: a chain of short opacity tweens drawn from a seeded stream.
+function flicker(tl, target, t0, t1, seed, lo, hi, step) {
+  const r = rng(seed);
+  step = step || 0.11;
+  for (let t = t0; t < t1; t += step * (0.6 + r() * 0.8)) {
+    tl.to(target, { opacity: lo + (hi - lo) * r(), duration: step * 0.9, ease: "sine.inOut" }, t);
+  }
+}
+function stars(g, n, seed, maxY) {
+  const r = rng(seed);
+  for (let i = 0; i < n; i++)
+    el(g, "circle", { cx: r() * 1920, cy: r() * maxY, r: 0.6 + r() * 1.5, fill: "#cfd9ee", opacity: 0.12 + r() * 0.5 });
+}
+function glow(g, cx, cy, r, grad, op) {
+  return el(g, "circle", { cx, cy, r, fill: `url(#${P}-${grad || "warm"})`, opacity: op == null ? 1 : op });
+}
+// A rolling snowbank from x0..x1 whose top sits near y.
+function snowbank(g, y, amp, seed, fill, rim) {
+  const r = rng(seed);
+  let d = `M-40,1120 L-40,${y}`;
+  for (let x = -40; x <= 1960; x += 160) {
+    const y2 = y + (r() - 0.5) * amp;
+    d += ` Q${x + 80},${y2 - amp * 0.4} ${x + 160},${y2}`;
+  }
+  d += " L1960,1120 Z";
+  el(g, "path", { d, fill });
+  if (rim) el(g, "path", { d: d.replace(/L1960,1120 Z$/, "").replace(/^M-40,1120 L/, "M"), fill: "none", stroke: rim, "stroke-width": 3, opacity: 0.55 });
+}
+// Snow-roofed cottage. Returns window centres so the caller can hang glows on them.
+function house(g, o) {
+  const { x, y, w, h } = o;
+  const rh = o.roof || w * 0.5;
+  const hg = el(g, "g", {});
+  const wins = [];
+  if (o.chim) {
+    el(hg, "rect", { x: x + w * 0.66, y: y - h - rh * 0.85, width: w * 0.11, height: rh * 0.7, fill: "#141b2b" });
+    el(hg, "rect", { x: x + w * 0.64, y: y - h - rh * 0.9, width: w * 0.15, height: 11, rx: 5.5, fill: "#a9bbd6" });
+  }
+  el(hg, "rect", { x, y: y - h, width: w, height: h, fill: o.wall || "#1c2438" });
+  el(hg, "rect", { x: x + w * 0.6, y: y - h, width: w * 0.4, height: h, fill: "#000", opacity: 0.28 });
+  el(hg, "path", { d: `M${x - w * 0.09},${y - h + 2} L${x + w / 2},${y - h - rh} L${x + w * 1.09},${y - h + 2} Z`, fill: "#0f1626" });
+  el(hg, "path", {
+    d: `M${x - w * 0.12},${y - h + 6} L${x + w / 2},${y - h - rh - 8} L${x + w * 1.12},${y - h + 6}
+        Q${x + w * 1.0},${y - h + 2} ${x + w * 0.96},${y - h - 4}
+        Q${x + w * 0.75},${y - h - rh * 0.45} ${x + w / 2},${y - h - rh + 18}
+        Q${x + w * 0.25},${y - h - rh * 0.45} ${x + w * 0.04},${y - h - 4}
+        Q${x},${y - h + 2} ${x - w * 0.12},${y - h + 6} Z`,
+    fill: `url(#${P}-snowcap)`,
+  });
+  (o.win || []).forEach(([dx, dy, ww, wh, lit]) => {
+    const wx = x + dx, wy = y - h + dy;
+    el(hg, "rect", { x: wx - 4, y: wy - 4, width: ww + 8, height: wh + 8, fill: "#0a0e18" });
+    el(hg, "rect", { x: wx, y: wy, width: ww, height: wh, fill: lit ? `url(#${P}-pane)` : "#0d1424" });
+    el(hg, "path", { d: `M${wx + ww / 2},${wy} V${wy + wh} M${wx},${wy + wh * 0.45} H${wx + ww}`, stroke: "#2a1608", "stroke-width": 4 });
+    el(hg, "rect", { x: wx - 7, y: wy + wh + 2, width: ww + 14, height: 7, rx: 3.5, fill: "#9fb2cf" });
+    if (lit) wins.push({ cx: wx + ww / 2, cy: wy + wh / 2, w: ww, h: wh });
+  });
+  if (o.door) {
+    const [dx, dw, dh, lit] = o.door;
+    el(hg, "path", { d: `M${x + dx},${y} V${y - dh + dw / 2} A${dw / 2},${dw / 2} 0 0 1 ${x + dx + dw},${y - dh + dw / 2} V${y} Z`, fill: lit ? `url(#${P}-pane)` : "#0b0f1a" });
+    if (lit) wins.push({ cx: x + dx + dw / 2, cy: y - dh / 2, w: dw, h: dh, door: true });
+  }
+  return { g: hg, wins, chimney: o.chim ? { x: x + w * 0.715, y: y - h - rh * 0.9 } : null };
+}
+// Hooded, cloaked walker in profile facing right. Origin at the feet.
+function cloaked(g, x, y, s, fill, rim) {
+  const fg = el(g, "g", { transform: `translate(${x},${y}) scale(${s})` });
+  const body = "M-58,0 C-66,-110 -70,-205 -52,-282 C-44,-330 -30,-366 -6,-384 C12,-396 34,-392 46,-376 C60,-356 62,-326 54,-298 C70,-226 74,-118 66,0 Z";
+  el(fg, "path", { d: body, fill });
+  if (rim) el(fg, "path", { d: "M54,-298 C70,-226 74,-118 66,0", fill: "none", stroke: rim, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.85 });
+  if (rim) el(fg, "path", { d: "M-6,-384 C12,-396 34,-392 46,-376 C60,-356 62,-326 54,-298", fill: "none", stroke: rim, "stroke-width": 4, opacity: 0.6 });
+  return fg;
+}
+// Bishop with mitre and crozier, facing the viewer. Origin at the feet.
+function bishop(g, x, y, s, robe, rim) {
+  const bg = el(g, "g", { transform: `translate(${x},${y}) scale(${s})` });
+  el(bg, "path", { d: "M138,0 L138,-420", stroke: "#3b2a14", "stroke-width": 9 });
+  el(bg, "path", { d: "M138,-418 C138,-470 196,-474 196,-436 C196,-408 164,-406 162,-428", fill: "none", stroke: "#c8953e", "stroke-width": 10, "stroke-linecap": "round" });
+  el(bg, "path", { d: "M-100,0 L-66,-250 Q-60,-300 -30,-312 L30,-312 Q60,-300 66,-250 L100,0 Z", fill: robe });
+  el(bg, "path", { d: "M-20,-310 L-28,0 L28,0 L20,-310 Z", fill: "#c8953e", opacity: 0.55 });
+  el(bg, "path", { d: "M66,-250 Q94,-200 128,-190 L136,-172 Q86,-168 56,-210 Z", fill: robe });
+  el(bg, "circle", { cx: 0, cy: -338, r: 30, fill: "#2a1d18" });
+  el(bg, "path", { d: "M-26,-334 Q0,-262 26,-334 Q0,-320 -26,-334 Z", fill: "#d9d4cc" });
+  el(bg, "path", { d: "M-28,-358 L-24,-424 L0,-452 L24,-424 L28,-358 Z", fill: "#e9dcc0" });
+  el(bg, "path", { d: "M0,-452 V-358 M-26,-372 H26", stroke: "#c8953e", "stroke-width": 5 });
+  if (rim) el(bg, "path", { d: "M66,-250 L100,0 M30,-312 Q60,-300 66,-250", fill: "none", stroke: rim, "stroke-width": 5, opacity: 0.8 });
+  return bg;
+}
+// Rising chimney smoke: puffs drift up and fade, looped a fixed number of times.
+function smoke(tl, g, x, y, seed, D) {
+  const r = rng(seed);
+  for (let i = 0; i < 9; i++) {
+    const p = el(g, "circle", { cx: x, cy: y, r: 16 + r() * 14, fill: "#7d8aa3", opacity: 0 });
+    const period = 6 + r() * 2;
+    for (let t = (i / 9) * period; t < D; t += period) {
+      tl.fromTo(p, { attr: { cx: x, cy: y }, scale: 0.6, transformOrigin: "50% 50%" },
+        { attr: { cx: x + 40 + r() * 60, cy: y - 240 - r() * 80 }, scale: 2.4, duration: period, ease: "none" }, t);
+      tl.fromTo(p, { opacity: 0 }, { opacity: 0.2, duration: period * 0.25, ease: "sine.out" }, t);
+      tl.to(p, { opacity: 0, duration: period * 0.7, ease: "sine.in" }, t + period * 0.3);
+    }
+  }
+}
+// The scene's dip from and to black, and its slow camera move.
+function frame(tl, D, cam, from, to) {
+  tl.fromTo(`#${P}-fade`, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "sine.out" }, 0);
+  tl.to(`#${P}-fade`, { opacity: 0, duration: 0.8, ease: "sine.in" }, D - 0.85);
+  if (cam) tl.fromTo(cam, from, Object.assign({ duration: D, ease: "sine.inOut" }, to), 0);
+}
+// Chapter caption: letters spread in, then fade before the scene ends.
+function caption(tl, sel, t, D) {
+  tl.fromTo(sel, { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.6, ease: "power2.out" }, t);
+  tl.to(sel, { opacity: 0, duration: 0.8, ease: "sine.in" }, D - 1.9);
+}
+
+      const D = 16.84, V = 0.7;
+      const tl = gsap.timeline({ paused: true });
+      const r = rng(88);
+      const tB = V + 4.9;
+      flicker(tl, `#${P}-cg`, 0, tB + 1, 5, 0.6, 0.85, 0.12);
+      flicker(tl, `#${P}-cf`, 0, tB + 1, 6, 0.8, 1, 0.09);
+      gsap.utils.toArray(`#${P}-verse .${P}-line`).forEach((ln, i) => {
+        tl.fromTo(ln, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, V + 0.8 + i * 0.7);
+      });
+      tl.fromTo(`#${P}-cam-a`, { scale: 1.0, rotation: -1 }, { scale: 1.1, rotation: 0, duration: tB + 1, ease: "sine.inOut" }, 0);
+      // night flight: eight reindeer and a sleigh cross the moon, then dip toward a chimney
+      stars($(`#${P}-stars`), 130, 12, 640);
+      const T = el($(`#${P}-team`), "g", {});
+      const deer = (x, y, s, i) => {
+        const g = el(el(T, "g", { transform: `translate(${x},${y}) scale(${s})` }), "g", {});
+        el(g, "path", { d: "M30,0 C30,-12 10,-16 -15,-14 L-28,-30 L-40,-30 L-36,-22 L-25,-8 C-30,0 -25,8 -15,8 L-30,22 L-26,25 L-8,10 L15,10 L40,22 L43,18 L25,6 C30,4 30,2 30,0 Z", fill: "#06080d" });
+        el(g, "path", { d: "M-30,-30 L-34,-48 M-33,-40 L-41,-45 M-29,-30 L-22,-47 M-25,-40 L-17,-44", stroke: "#06080d", "stroke-width": 3, fill: "none" });
+        const legs = el(g, "path", { d: "M-15,8 L-30,22 M15,10 L40,22", stroke: "#06080d", "stroke-width": 4 });
+        tl.fromTo(g, { y: 0 }, { y: -6, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(D / 0.3) }, i * 0.07);
+        void legs;
+      };
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) deer(i * 90 + j * 22, j * 30, 1.1, i * 2 + j);
+      el(T, "path", { d: "M-20,6 L400,20", stroke: "#06080d", "stroke-width": 2, opacity: 0.8 });
+      const sl = el(T, "g", { transform: "translate(420,10)" });
+      el(sl, "path", { d: "M0,0 L110,0 Q124,0 128,-14 L130,-50 L114,-50 L108,-20 L28,-20 L18,-52 L0,-52 Z", fill: "#06080d" });
+      el(sl, "path", { d: "M-16,12 L120,12 Q140,12 140,-4", stroke: "#06080d", "stroke-width": 5, fill: "none" });
+      el(sl, "path", { d: "M-16,12 Q-26,12 -24,0", stroke: "#06080d", "stroke-width": 5, fill: "none" });
+      el(sl, "path", { d: "M50,-20 Q46,-70 70,-78 Q92,-74 92,-20 Z", fill: "#8e1b1b" });
+      el(sl, "circle", { cx: 70, cy: -86, r: 13, fill: "#06080d" });
+      el(sl, "path", { d: "M58,-92 Q70,-120 86,-96 Z", fill: "#8e1b1b" });
+      el(sl, "rect", { x: 92, y: -58, width: 30, height: 30, fill: "#4a2a14" });
+      const lan = glow(sl, 30, -40, 70, "warm", 0.9);
+      flicker(tl, lan, tB, D, 13, 0.6, 1, 0.12);
+      tl.fromTo(T, { x: -700, y: 520, rotation: -4 }, { x: 760, y: 320, rotation: -8, duration: 4.4, ease: "sine.inOut" }, tB);
+      tl.to(T, { x: 2100, y: 560, rotation: 10, duration: D - tB - 4.2, ease: "sine.in" }, tB + 4.4);
+      // rooftops and a chimney below
+      const Tw = $(`#${P}-town`);
+      snowbank(Tw, 900, 30, 5, "#1c2a44", "#8aa0c4");
+      const hh = house(Tw, { x: 1300, y: 960, w: 420, h: 200, chim: 1, win: [[70, 60, 60, 70, 1], [280, 60, 60, 70, 1]] });
+      const hh2 = house(Tw, { x: 260, y: 980, w: 360, h: 180, win: [[60, 50, 54, 64, 1]] });
+      [...hh.wins, ...hh2.wins].forEach((w, i) => flicker(tl, glow($(`#${P}-glows`), w.cx, w.cy, 220, "warm", 0.9), tB, D, 140 + i, 0.6, 1, 0.13));
+
+      tl.fromTo(`#${P}-cam-b`, { scale: 1.0, y: 0 }, { scale: 1.08, y: -20, duration: D - tB, ease: "sine.inOut" }, tB);
+      tl.set(`#${P}-b`, { opacity: 0 }, 0);
+      tl.to(`#${P}-a`, { opacity: 0, duration: 1.0, ease: "sine.inOut" }, tB);
+      tl.to(`#${P}-b`, { opacity: 1, duration: 1.0, ease: "sine.inOut" }, tB);
+      frame(tl, D);
+      caption(tl, `#${P}-cap`, tB + 0.8, D);
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04060c; }
+    #__P__-fade, #__P__-cam { position: absolute; inset: 0; }
+    .__P__-art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .__P__-ink { fill: none; stroke: #2a170c; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .__P__-hand { position: absolute; font-family: "EB Garamond", serif; font-style: italic; color: #2a170c; opacity: 0; }
+    #__P__-naughty { left: 1080px; top: 330px; font-size: 52px; }
+    #__P__-nice { left: 1420px; top: 330px; font-size: 52px; }
+    #__P__-pole { left: 780px; top: 450px; font-size: 30px; letter-spacing: 0.06em; transform-origin: 0 50%; }
+    #__P__-cap { position: absolute; left: 210px; bottom: 140px; font-family: "EB Garamond", serif; font-size: 32px; color: #2a170c;
+      text-transform: uppercase; letter-spacing: 0.32em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__P__" data-width="1920" data-height="1080">
+    <div id="__P__-fade">
+      <div id="__P__-cam">
+        <svg class="__P__-art" viewBox="0 0 1920 1080">
+          <defs>
+            <!--DEFS-->
+            <radialGradient id="__P__-paper" cx="45%" cy="45%" r="75%"><stop offset="0" stop-color="#e9d3a6"/><stop offset=".65" stop-color="#b48d5a"/><stop offset="1" stop-color="#3a2614"/></radialGradient>
+            <filter id="__P__-tex"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.05  0 0 0 0.35 0"/></filter>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#__P__-paper)" />
+          <rect width="1920" height="1080" filter="url(#__P__-tex)" />
+          <!-- Santa as the 1860s cartoon drew him: round, bearded, fur-trimmed -->
+          <g id="__P__-santa" transform="translate(470,560)">
+            <path class="__P__-wash" d="M-170,300 C-210,120 -170,-40 0,-60 C170,-40 210,120 170,300 Z" fill="#8e1b1b" opacity="0" />
+            <path class="__P__-ink" pathLength="1" stroke-width="6" d="M-170,300 C-210,120 -170,-40 0,-60 C170,-40 210,120 170,300" />
+            <path class="__P__-ink" pathLength="1" stroke-width="5" d="M-190,150 Q0,190 190,150 M-190,180 Q0,220 190,180" />
+            <path class="__P__-ink" pathLength="1" stroke-width="5" d="M-40,158 h80 v40 h-80 Z" />
+            <path class="__P__-ink" pathLength="1" stroke-width="6" d="M-95,-160 C-110,-230 -60,-270 0,-270 C60,-270 110,-230 95,-160 C80,-120 40,-104 0,-104 C-40,-104 -80,-120 -95,-160 Z" />
+            <path class="__P__-ink" pathLength="1" stroke-width="5" d="M-95,-170 C-120,-40 -60,40 0,60 C60,40 120,-40 95,-170" />
+            <path class="__P__-ink" pathLength="1" stroke-width="3" d="M-60,-120 q10,60 0,120 M-20,-110 q6,80 -4,150 M20,-110 q-6,80 4,150 M60,-120 q-10,60 0,120" />
+            <path class="__P__-ink" pathLength="1" stroke-width="5" d="M-36,-196 q10,-12 20,0 M16,-196 q10,-12 20,0 M-30,-150 q30,20 60,0" />
+            <path class="__P__-wash" d="M-100,-250 C-90,-330 40,-370 110,-320 C130,-300 120,-280 100,-280 L96,-240 Z" fill="#8e1b1b" opacity="0" />
+            <path class="__P__-ink" pathLength="1" stroke-width="6" d="M-100,-250 C-90,-330 40,-370 110,-320 C130,-300 120,-280 100,-280 M-110,-250 Q0,-280 110,-250" />
+            <circle class="__P__-ink" pathLength="1" stroke-width="5" cx="128" cy="-318" r="20" />
+          </g>
+          <!-- North Pole signpost and the workshop window -->
+          <g id="__P__-shop">
+            <path class="__P__-ink" pathLength="1" stroke-width="7" d="M770,960 V420" />
+            <path class="__P__-ink" pathLength="1" stroke-width="5" d="M770,440 H980 L1010,470 L980,500 H770" />
+          </g>
+          <!-- the book -->
+          <g id="__P__-book">
+            <path d="M1050,280 Q1250,250 1380,300 Q1510,250 1710,280 L1710,860 Q1510,830 1380,880 Q1250,830 1050,860 Z" fill="#f1e3c4" opacity=".9" />
+            <path class="__P__-ink" pathLength="1" stroke-width="6" d="M1050,280 Q1250,250 1380,300 Q1510,250 1710,280 L1710,860 Q1510,830 1380,880 Q1250,830 1050,860 Z M1380,300 V880" />
+            <g id="__P__-left"></g><g id="__P__-right"></g>
+          </g>
+        </svg>
+        <div id="__P__-pole" class="__P__-hand">North Pole</div>
+        <div id="__P__-naughty" class="__P__-hand">Naughty</div>
+        <div id="__P__-nice" class="__P__-hand">Nice</div>
+      </div>
+      <div id="__P__-cap">Thomas Nast &middot; Harper's Weekly &middot; 1863&ndash;1886</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*LIB*/
+      const D = __D__, V = __VO__;
+      const tl = gsap.timeline({ paused: true });
+      const r = rng(99);
+      // scribbled names in each column
+      const lines = (g, x0, n) => {
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          let d = `M${x0},${420 + i * 52}`;
+          const len = 150 + r() * 120;
+          for (let x = 0; x < len; x += 18) d += ` q9,${-8 - r() * 8} 18,${(r() - 0.5) * 6}`;
+          out.push(el(g, "path", { d, class: `${P}-ink`, pathLength: 1, "stroke-width": 3 }));
+        }
+        return out;
+      };
+      const L = lines($(`#${P}-left`), 1090, 8), Rr = lines($(`#${P}-right`), 1420, 8);
+      const draw = (sel, t, dur, stag) => {
+        const els = typeof sel === "string" ? gsap.utils.toArray(sel) : sel;
+        els.forEach((p, i) => tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, t + i * stag));
+      };
+      draw(`#${P}-santa .${P}-ink`, 0.5, 1.4, 0.28);
+      tl.fromTo(`#${P}-santa .${P}-wash`, { opacity: 0 }, { opacity: 0.55, duration: 1.6, ease: "sine.out" }, V + 2.4);
+      draw(`#${P}-shop .${P}-ink`, V + 4.0, 0.9, 0.3);
+      tl.fromTo(`#${P}-pole`, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, V + 4.8);
+      draw(`#${P}-book .${P}-ink`, V + 5.4, 1.2, 0.2);
+      tl.fromTo(`#${P}-naughty`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, V + 9.2);
+      draw(L, V + 9.6, 0.45, 0.18);
+      tl.fromTo(`#${P}-nice`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, V + 11.0);
+      draw(Rr, V + 11.3, 0.4, 0.15);
+      frame(tl, D);
+      tl.fromTo(`#${P}-cam`, { scale: 1.25, x: 520, y: 40 }, { scale: 1.0, x: 0, y: 0, duration: V + 8.6, ease: "sine.inOut" }, 0);
+      caption(tl, `#${P}-cap`, V + 0.6, V + 8.6);
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>

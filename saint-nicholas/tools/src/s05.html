@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04060c; }
+    #__P__-fade, .__P__-shot, .__P__-cam { position: absolute; inset: 0; }
+    .__P__-art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #__P__-date { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: "EB Garamond", serif; color: #ffe2b4; }
+    #__P__-day { font-size: 120px; letter-spacing: 0.06em; text-shadow: 0 0 36px rgba(255, 150, 60, 0.5); opacity: 0; }
+    #__P__-year { font-size: 44px; font-style: italic; letter-spacing: 0.12em; color: #e9b979; margin-top: 4px; opacity: 0; }
+    #__P__-cap { position: absolute; left: 210px; top: 130px; font-family: "EB Garamond", serif; font-size: 32px; color: #f1d3a0;
+      text-transform: uppercase; letter-spacing: 0.32em; text-shadow: 0 0 18px rgba(255, 150, 60, 0.45); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__P__" data-width="1920" data-height="1080">
+    <div id="__P__-fade">
+      <div id="__P__-a" class="__P__-shot"><div id="__P__-cam-a" class="__P__-cam">
+        <svg class="__P__-art" viewBox="0 0 1920 1080">
+          <defs>
+            <!--DEFS-->
+            <radialGradient id="__P__-dark" cx="50%" cy="78%" r="70%"><stop offset="0" stop-color="#2c1a10"/><stop offset=".5" stop-color="#0e0a0a"/><stop offset="1" stop-color="#030305"/></radialGradient>
+            <linearGradient id="__P__-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#ffc35a"/><stop offset="1" stop-color="#fff3d0"/></linearGradient>
+            <linearGradient id="__P__-wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3dcb0"/><stop offset="1" stop-color="#7a5a38"/></linearGradient>
+            <linearGradient id="__P__-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#3a2212"/></linearGradient>
+            <linearGradient id="__P__-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1222"/><stop offset="1" stop-color="#1a2a46"/></linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#__P__-dark)" />
+          <rect x="937" y="760" width="46" height="220" fill="url(#__P__-wax)" />
+          <ellipse cx="960" cy="985" rx="90" ry="14" fill="#1a120c" />
+          <path id="__P__-flame1" d="M960,756 C946,738 949,708 960,684 C971,708 974,738 960,756 Z" fill="url(#__P__-flame)" />
+          <g style="mix-blend-mode: screen"><circle id="__P__-g1" cx="960" cy="720" r="520" fill="url(#__P__-warm)" /></g>
+        </svg>
+      </div></div>
+      <div id="__P__-b" class="__P__-shot"><div id="__P__-cam-b" class="__P__-cam">
+        <svg class="__P__-art" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+          <rect width="1920" height="1080" fill="url(#__P__-night)" />
+          <rect x="0" y="0" width="1920" height="820" fill="#151b28" />
+          <g id="__P__-bricks"></g>
+          <rect x="700" y="150" width="520" height="680" fill="#120c08" />
+          <rect x="720" y="170" width="480" height="660" fill="#2a180c" />
+          <path id="__P__-gap" d="M960,170 L1010,170 L1010,830 L960,830 Z" fill="url(#__P__-pane)" />
+          <path d="M1010,170 L1200,190 L1200,820 L1010,830 Z" fill="#3a2414" />
+          <rect x="660" y="820" width="600" height="40" fill="#3b4c6a" />
+          <path d="M0,860 H1920 V1080 H0 Z" fill="#1d2a44" />
+          <path d="M0,860 Q480,840 960,860 T1920,856" stroke="#8ba0c4" stroke-width="3" fill="none" opacity=".6" />
+          <g style="mix-blend-mode: screen"><path d="M960,830 L1010,830 L1300,1080 L760,1080 Z" fill="url(#__P__-spill)" />
+            <circle id="__P__-g2" cx="985" cy="560" r="560" fill="url(#__P__-warm)" opacity=".55" /></g>
+          <g id="__P__-shoes"></g>
+          <g id="__P__-sparks" style="mix-blend-mode: screen"></g>
+        </svg>
+      </div></div>
+      <div id="__P__-date"><div id="__P__-day">6 December</div><div id="__P__-year">around the year 343</div></div>
+      <div id="__P__-cap">Across Europe &middot; The Feast of Saint Nicholas</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*LIB*/
+      const D = __D__, V = __VO__;
+      const tl = gsap.timeline({ paused: true });
+      const r = rng(55);
+      const tB = V + 7.9;
+      flicker(tl, `#${P}-g1`, 0, tB + 1, 3, 0.7, 1, 0.12);
+      flicker(tl, `#${P}-flame1`, 0, tB + 1, 4, 0.8, 1, 0.09);
+      tl.fromTo(`#${P}-flame1`, { scaleX: 0.92, transformOrigin: "50% 100%" }, { scaleX: 1.08, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 30 }, 0);
+      tl.fromTo(`#${P}-day`, { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.6, ease: "power2.out" }, V + 0.2);
+      tl.fromTo(`#${P}-year`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.4, ease: "power2.out" }, V + 2.4);
+      tl.to(`#${P}-date`, { opacity: 0, duration: 0.9, ease: "sine.in" }, tB - 0.6);
+      tl.fromTo(`#${P}-cam-a`, { scale: 1.0 }, { scale: 1.08, duration: tB + 1, ease: "sine.inOut" }, 0);
+      // brick wall
+      const Br = $(`#${P}-bricks`);
+      for (let y = 0; y < 820; y += 46)
+        for (let x = (y / 46) % 2 ? -60 : 0; x < 1920; x += 120)
+          el(Br, "rect", { x: x + 3, y: y + 3, width: 114, height: 40, rx: 4, fill: "#1d2434", opacity: 0.5 + r() * 0.5 });
+      // wooden shoes on the step
+      const S = $(`#${P}-shoes`), Sp = $(`#${P}-sparks`);
+      const gifts = [];
+      [[560, 0.9], [740, 1.05], [1090, 1.0], [1260, 0.85], [1400, 0.95]].forEach(([x, s], i) => {
+        const g = el(S, "g", { transform: `translate(${x},${930 + (i % 2) * 22}) scale(${s})` });
+        el(g, "ellipse", { cx: 60, cy: 6, rx: 70, ry: 10, fill: "#0a0f1c", opacity: 0.7 });
+        // a gift waits just inside each shoe, hidden until morning
+        const gift = el(g, "g", { opacity: 0 });
+        if (i % 3 === 0) { el(gift, "circle", { cx: 24, cy: -58, r: 20, fill: "#e8791f" }); el(gift, "path", { d: "M24,-78 q6,-10 14,-8", stroke: "#3a6a2a", "stroke-width": 5, fill: "none" }); }
+        else if (i % 3 === 1) { [0, 1, 2].forEach((j) => el(gift, "ellipse", { cx: 14 + j * 10, cy: -48 - j * 8, rx: 13, ry: 6, fill: "#f0bd55", stroke: "#a8761e", "stroke-width": 2 })); }
+        else { el(gift, "path", { d: "M18,-40 V-92 q0,-18 16,-18 q16,0 16,14", stroke: "#e9e2d6", "stroke-width": 9, fill: "none" }); el(gift, "path", { d: "M18,-48 V-60 M18,-72 V-84 M30,-108 l8,6", stroke: "#b3202a", "stroke-width": 9 }); }
+        el(g, "path", { d: "M0,0 L82,0 Q118,0 124,-18 Q126,-34 96,-40 L44,-44 Q36,-64 12,-64 L0,-62 Z", fill: `url(#${P}-wood)` });
+        el(g, "path", { d: "M2,-62 Q22,-70 44,-44", stroke: "#1e120a", "stroke-width": 8, fill: "none" });
+        el(g, "path", { d: "M82,0 Q118,0 124,-18", stroke: "#ffb35a", "stroke-width": 4, fill: "none", opacity: 0.7 });
+        gifts.push([gift, x + 30 * s, 870]);
+      });
+      const tG = V + 10.8;
+      gifts.forEach(([gift, x, y], i) => {
+        const t = tG + i * 0.22;
+        tl.fromTo(gift, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, t);
+        const s = glow(Sp, x, y, 90, "warm", 0);
+        tl.fromTo(s, { opacity: 0 }, { opacity: 0.9, duration: 0.3, ease: "sine.out" }, t);
+        tl.to(s, { opacity: 0.25, duration: 1.4, ease: "sine.inOut" }, t + 0.35);
+      });
+      flicker(tl, `#${P}-g2`, tB, D, 9, 0.4, 0.65, 0.14);
+      tl.fromTo(`#${P}-cam-b`, { scale: 1.12, y: -30 }, { scale: 1.02, y: 0, duration: D - tB, ease: "sine.inOut" }, tB);
+      tl.set(`#${P}-b`, { opacity: 0 }, 0);
+      tl.to(`#${P}-a`, { opacity: 0, duration: 1.0, ease: "sine.inOut" }, tB);
+      tl.to(`#${P}-b`, { opacity: 1, duration: 1.0, ease: "sine.inOut" }, tB);
+      frame(tl, D);
+      caption(tl, `#${P}-cap`, tB + 0.6, D);
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>

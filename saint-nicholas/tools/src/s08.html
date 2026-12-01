@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04060c; }
+    #__P__-fade, .__P__-shot, .__P__-cam { position: absolute; inset: 0; }
+    .__P__-art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #__P__-page { position: absolute; left: 560px; top: 150px; width: 800px; height: 800px; font-family: "EB Garamond", serif; color: #3a2414; text-align: center; }
+    #__P__-ptitle { margin-top: 90px; font-size: 54px; letter-spacing: 0.04em; }
+    #__P__-pdate { font-size: 28px; font-style: italic; margin-top: 6px; color: #6a4626; }
+    #__P__-verse { margin-top: 50px; font-size: 34px; line-height: 1.55; font-style: italic; }
+    .__P__-line { opacity: 0; }
+    #__P__-cap { position: absolute; left: 210px; top: 130px; font-family: "EB Garamond", serif; font-size: 32px; color: #f1d3a0;
+      text-transform: uppercase; letter-spacing: 0.32em; text-shadow: 0 0 18px rgba(255, 150, 60, 0.45); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__P__" data-width="1920" data-height="1080">
+    <div id="__P__-fade">
+      <div id="__P__-a" class="__P__-shot"><div id="__P__-cam-a" class="__P__-cam">
+        <svg class="__P__-art" viewBox="0 0 1920 1080">
+          <defs>
+            <!--DEFS-->
+            <radialGradient id="__P__-desk" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#3a2416"/><stop offset=".6" stop-color="#160e0a"/><stop offset="1" stop-color="#050404"/></radialGradient>
+            <radialGradient id="__P__-paper" cx="70%" cy="30%" r="90%"><stop offset="0" stop-color="#f1dfb8"/><stop offset=".7" stop-color="#c9a877"/><stop offset="1" stop-color="#8a6a42"/></radialGradient>
+            <linearGradient id="__P__-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#ffc35a"/><stop offset="1" stop-color="#fff3d0"/></linearGradient>
+            <radialGradient id="__P__-sky" cx="60%" cy="40%" r="85%"><stop offset="0" stop-color="#26395e"/><stop offset=".5" stop-color="#0e182c"/><stop offset="1" stop-color="#04060c"/></radialGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#__P__-desk)" />
+          <path d="M540,140 L1380,120 L1400,960 L560,980 Z" fill="#0b0705" opacity=".6" />
+          <path d="M560,130 L1370,118 L1384,950 L548,962 Z" fill="url(#__P__-paper)" />
+          <rect x="1520" y="560" width="44" height="300" fill="#e9d6ae" />
+          <path id="__P__-cf" d="M1542,556 C1528,538 1531,508 1542,484 C1553,508 1556,538 1542,556 Z" fill="url(#__P__-flame)" />
+          <path d="M380,900 C420,700 470,560 520,470" stroke="#e8e0cf" stroke-width="7" fill="none" />
+          <path d="M520,470 C480,520 450,600 430,700 C470,620 500,540 520,470 Z" fill="#d9d0bf" />
+          <g style="mix-blend-mode: screen"><circle id="__P__-cg" cx="1542" cy="520" r="900" fill="url(#__P__-warm)" opacity=".75" /></g>
+        </svg>
+        <div id="__P__-page">
+          <div id="__P__-ptitle">A Visit from St. Nicholas</div>
+          <div id="__P__-pdate">Troy Sentinel, 1823</div>
+          <div id="__P__-verse">
+            <div class="__P__-line">'Twas the night before Christmas,</div>
+            <div class="__P__-line">when all through the house</div>
+            <div class="__P__-line">Not a creature was stirring,</div>
+            <div class="__P__-line">not even a mouse...</div>
+          </div>
+        </div>
+      </div></div>
+      <div id="__P__-b" class="__P__-shot"><div id="__P__-cam-b" class="__P__-cam">
+        <svg class="__P__-art" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+          <rect width="1920" height="1080" fill="url(#__P__-sky)" />
+          <g id="__P__-stars"></g>
+          <circle cx="1180" cy="380" r="480" fill="url(#__P__-cool)" />
+          <circle cx="1180" cy="380" r="210" fill="#e8ebee" />
+          <g id="__P__-team"></g>
+          <g id="__P__-town"></g>
+          <g id="__P__-glows" style="mix-blend-mode: screen"></g>
+        </svg>
+      </div></div>
+      <div id="__P__-cap">1823 &middot; A Visit from St. Nicholas</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*LIB*/
+      const D = __D__, V = __VO__;
+      const tl = gsap.timeline({ paused: true });
+      const r = rng(88);
+      const tB = V + 4.9;
+      flicker(tl, `#${P}-cg`, 0, tB + 1, 5, 0.6, 0.85, 0.12);
+      flicker(tl, `#${P}-cf`, 0, tB + 1, 6, 0.8, 1, 0.09);
+      gsap.utils.toArray(`#${P}-verse .${P}-line`).forEach((ln, i) => {
+        tl.fromTo(ln, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, V + 0.8 + i * 0.7);
+      });
+      tl.fromTo(`#${P}-cam-a`, { scale: 1.0, rotation: -1 }, { scale: 1.1, rotation: 0, duration: tB + 1, ease: "sine.inOut" }, 0);
+      // night flight: eight reindeer and a sleigh cross the moon, then dip toward a chimney
+      stars($(`#${P}-stars`), 130, 12, 640);
+      const T = el($(`#${P}-team`), "g", {});
+      const deer = (x, y, s, i) => {
+        const g = el(el(T, "g", { transform: `translate(${x},${y}) scale(${s})` }), "g", {});
+        el(g, "path", { d: "M30,0 C30,-12 10,-16 -15,-14 L-28,-30 L-40,-30 L-36,-22 L-25,-8 C-30,0 -25,8 -15,8 L-30,22 L-26,25 L-8,10 L15,10 L40,22 L43,18 L25,6 C30,4 30,2 30,0 Z", fill: "#06080d" });
+        el(g, "path", { d: "M-30,-30 L-34,-48 M-33,-40 L-41,-45 M-29,-30 L-22,-47 M-25,-40 L-17,-44", stroke: "#06080d", "stroke-width": 3, fill: "none" });
+        const legs = el(g, "path", { d: "M-15,8 L-30,22 M15,10 L40,22", stroke: "#06080d", "stroke-width": 4 });
+        tl.fromTo(g, { y: 0 }, { y: -6, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(D / 0.3) }, i * 0.07);
+        void legs;
+      };
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) deer(i * 90 + j * 22, j * 30, 1.1, i * 2 + j);
+      el(T, "path", { d: "M-20,6 L400,20", stroke: "#06080d", "stroke-width": 2, opacity: 0.8 });
+      const sl = el(T, "g", { transform: "translate(420,10)" });
+      el(sl, "path", { d: "M0,0 L110,0 Q124,0 128,-14 L130,-50 L114,-50 L108,-20 L28,-20 L18,-52 L0,-52 Z", fill: "#06080d" });
+      el(sl, "path", { d: "M-16,12 L120,12 Q140,12 140,-4", stroke: "#06080d", "stroke-width": 5, fill: "none" });
+      el(sl, "path", { d: "M-16,12 Q-26,12 -24,0", stroke: "#06080d", "stroke-width": 5, fill: "none" });
+      el(sl, "path", { d: "M50,-20 Q46,-70 70,-78 Q92,-74 92,-20 Z", fill: "#8e1b1b" });
+      el(sl, "circle", { cx: 70, cy: -86, r: 13, fill: "#06080d" });
+      el(sl, "path", { d: "M58,-92 Q70,-120 86,-96 Z", fill: "#8e1b1b" });
+      el(sl, "rect", { x: 92, y: -58, width: 30, height: 30, fill: "#4a2a14" });
+      const lan = glow(sl, 30, -40, 70, "warm", 0.9);
+      flicker(tl, lan, tB, D, 13, 0.6, 1, 0.12);
+      tl.fromTo(T, { x: -700, y: 520, rotation: -4 }, { x: 760, y: 320, rotation: -8, duration: 4.4, ease: "sine.inOut" }, tB);
+      tl.to(T, { x: 2100, y: 560, rotation: 10, duration: D - tB - 4.2, ease: "sine.in" }, tB + 4.4);
+      // rooftops and a chimney below
+      const Tw = $(`#${P}-town`);
+      snowbank(Tw, 900, 30, 5, "#1c2a44", "#8aa0c4");
+      const hh = house(Tw, { x: 1300, y: 960, w: 420, h: 200, chim: 1, win: [[70, 60, 60, 70, 1], [280, 60, 60, 70, 1]] });
+      const hh2 = house(Tw, { x: 260, y: 980, w: 360, h: 180, win: [[60, 50, 54, 64, 1]] });
+      [...hh.wins, ...hh2.wins].forEach((w, i) => flicker(tl, glow($(`#${P}-glows`), w.cx, w.cy, 220, "warm", 0.9), tB, D, 140 + i, 0.6, 1, 0.13));
+
+      tl.fromTo(`#${P}-cam-b`, { scale: 1.0, y: 0 }, { scale: 1.08, y: -20, duration: D - tB, ease: "sine.inOut" }, tB);
+      tl.set(`#${P}-b`, { opacity: 0 }, 0);
+      tl.to(`#${P}-a`, { opacity: 0, duration: 1.0, ease: "sine.inOut" }, tB);
+      tl.to(`#${P}-b`, { opacity: 1, duration: 1.0, ease: "sine.inOut" }, tB);
+      frame(tl, D);
+      caption(tl, `#${P}-cap`, tB + 0.8, D);
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>

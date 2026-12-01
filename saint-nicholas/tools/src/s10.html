@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #05080f; }
+    #__P__-fade, #__P__-cam { position: absolute; inset: 0; }
+    #__P__-art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #__P__-title { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-family: "EB Garamond", serif; color: #ffe4b8; }
+    #__P__-kicker { font-size: 44px; font-style: italic; letter-spacing: 0.08em; color: #f0c88a; opacity: 0; }
+    #__P__-name { font-size: 150px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.1; opacity: 0;
+      text-shadow: 0 0 40px rgba(255, 150, 60, 0.55), 0 0 4px rgba(255, 220, 170, 0.6); }
+    #__P__-dates { font-size: 40px; font-style: italic; letter-spacing: 0.1em; color: #e9b979; margin-top: 10px; opacity: 0; }
+    #__P__-rule { width: 520px; height: 2px; margin: 26px auto 0; background: linear-gradient(90deg, rgba(255,190,110,0), #ffbe6e, rgba(255,190,110,0)); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__P__" data-width="1920" data-height="1080">
+    <div id="__P__-fade">
+      <div id="__P__-cam">
+        <svg id="__P__-art" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+          <defs>
+            <!--DEFS-->
+            <radialGradient id="__P__-sky" cx="55%" cy="12%" r="90%"><stop offset="0" stop-color="#1c2a49"/><stop offset=".5" stop-color="#0c1426"/><stop offset="1" stop-color="#04060c"/></radialGradient>
+            <linearGradient id="__P__-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e4166"/><stop offset="1" stop-color="#101a2d"/></linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#__P__-sky)" />
+          <g id="__P__-stars"></g>
+          <g id="__P__-moon">
+            <circle cx="1490" cy="190" r="260" fill="url(#__P__-cool)" />
+            <circle cx="1490" cy="190" r="62" fill="#e6ecf5" />
+            <circle cx="1470" cy="176" r="12" fill="#c9d3e2" /><circle cx="1512" cy="206" r="8" fill="#ccd5e3" />
+          </g>
+          <g id="__P__-far">
+            <path d="M-50,700 L180,520 L330,600 L520,430 L700,590 L880,500 L1080,620 L1290,470 L1480,590 L1660,510 L1980,650 L1980,820 L-50,820 Z" fill="#111a2d" />
+            <path d="M520,430 L470,470 L500,468 L540,490 L560,470 Z M1290,470 L1250,505 L1280,500 L1310,515 L1330,500 Z" fill="#6d82a6" opacity=".7" />
+          </g>
+          <g id="__P__-mid"></g>
+          <g id="__P__-spill"></g>
+          <g id="__P__-houses"></g>
+          <g id="__P__-glows" style="mix-blend-mode: screen"></g>
+          <g id="__P__-smoke" filter="url(#__P__-b18)" opacity="0.6"></g>
+          <g id="__P__-front"></g>
+        </svg>
+      </div>
+      <div id="__P__-title">
+        <div id="__P__-kicker">a gift, given quietly</div>
+        <div id="__P__-name">Saint Nicholas</div>
+        <div id="__P__-dates">of Myra &middot; c. 270 &ndash; 343</div>
+        <div id="__P__-rule"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*LIB*/
+      const D = __D__, V = __VO__;
+      const tl = gsap.timeline({ paused: true });
+      stars($(`#${P}-stars`), 140, 7, 520);
+      snowbank($(`#${P}-mid`), 780, 50, 3, `url(#${P}-hill)`, "#7e95bb");
+      const H = $(`#${P}-houses`), G = $(`#${P}-glows`), S = $(`#${P}-spill`);
+      const tree = (g, x, y, s) => {
+        const t = el(g, "g", { transform: `translate(${x},${y}) scale(${s})` });
+        el(t, "rect", { x: -8, y: -30, width: 16, height: 34, fill: "#0b1120" });
+        [[-30, 0, 90], [-80, 0, 75], [-125, 0, 58], [-160, 0, 40]].forEach(([yy, , w]) => {
+          el(t, "path", { d: `M${-w},${yy} L0,${yy - 90} L${w},${yy} Z`, fill: "#0f1a2c" });
+          el(t, "path", { d: `M${-w * 0.85},${yy - 6} Q${-w * 0.3},${yy - 30} 0,${yy - 86} Q${w * 0.2},${yy - 40} ${w * 0.5},${yy - 18} Q${0},${yy - 22} ${-w * 0.85},${yy - 6} Z`, fill: "#8da2c3", opacity: 0.85 });
+        });
+      };
+      tree(H, 90, 790, 0.9); tree(H, 1830, 800, 1.0); tree(H, 1160, 760, 0.55);
+      const homes = [
+        house(H, { x: 170, y: 825, w: 250, h: 180, chim: 1, win: [[40, 60, 52, 62, 1], [150, 60, 52, 62, 0]] }),
+        house(H, { x: 545, y: 770, w: 170, h: 120, win: [[60, 40, 44, 50, 1]] }),
+        house(H, { x: 1260, y: 790, w: 210, h: 150, win: [[34, 50, 44, 52, 0], [130, 50, 44, 52, 1]] }),
+        house(H, { x: 1530, y: 845, w: 270, h: 200, chim: 1, win: [[46, 70, 54, 64, 1]] }),
+        house(H, { x: 780, y: 880, w: 360, h: 250, chim: 1, win: [[44, 80, 70, 84, 1], [244, 80, 70, 84, 1]], door: [146, 70, 140, 1] }),
+      ];
+      let k = 0;
+      homes.forEach((h, hi) => {
+        h.wins.forEach((w) => {
+          const g = el(G, "g", {});
+          glow(g, w.cx, w.cy, Math.max(w.w, w.h) * 3.4, "warm", 0.95);
+          glow(g, w.cx, w.cy, Math.max(w.w, w.h) * 1.1, "warm", 0.8);
+          const gy = w.door ? w.cy + w.h / 2 : w.cy + w.h * 1.6 + 70;
+          el(S, "ellipse", { cx: w.cx, cy: gy + 24, rx: w.w * 3.2, ry: w.door ? 70 : 44, fill: `url(#${P}-spill)` });
+          if (w.door) el(S, "path", { d: `M${w.cx - w.w / 2},${gy} L${w.cx + w.w / 2},${gy} L${w.cx + w.w * 2.4},${gy + 200} L${w.cx - w.w * 2.4},${gy + 200} Z`, fill: `url(#${P}-spill)`, opacity: 0.9 });
+          flicker(tl, g, 0, D, 11 + k++, 0.72, 1, 0.14);
+        });
+        if (h.chimney) smoke(tl, $(`#${P}-smoke`), h.chimney.x, h.chimney.y, 40 + hi, D);
+      });
+      const gift = el($(`#${P}-houses`), "g", { transform: "translate(990,868)" });
+      el(gift, "path", { d: "M-34,0 Q-40,-36 -14,-44 L-18,-58 L18,-58 L14,-44 Q40,-36 34,0 Q0,10 -34,0 Z", fill: "#b98a4a" });
+      el(gift, "path", { d: "M-18,-50 H18", stroke: "#4a2a12", "stroke-width": 5 });
+      glow($(`#${P}-glows`), 990, 846, 90, "warm", 0.9);
+      const walker = el($(`#${P}-houses`), "g", {});
+      cloaked(walker, 0, 0, 0.42, "#06080e", "#ffae5c");
+      tl.fromTo(walker, { x: 760, y: 900 }, { x: 260, y: 930, duration: 9, ease: "sine.in" }, 0.2);
+      tl.fromTo(walker, { opacity: 1 }, { opacity: 0, duration: 2.5, ease: "sine.in" }, 7.0);
+      const F = $(`#${P}-front`);
+      snowbank(F, 965, 40, 9, "#0b1222", "#4f6690");
+      tree(F, 1700, 1010, 1.9); tree(F, 240, 1040, 2.2);
+
+      frame(tl, D, `#${P}-cam`, { scale: 1.45, x: 20, y: -230 }, { scale: 1.0, x: 0, y: 0 });
+      tl.to(`#${P}-fade`, { opacity: 0, duration: 2.2, ease: "sine.in" }, D - 2.3);
+      tl.fromTo(`#${P}-far`, { x: 0 }, { x: 46, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo(`#${P}-moon`, { x: 0, y: 0 }, { x: 70, y: 10, duration: D, ease: "sine.inOut" }, 0);
+      const T = V + 9.6;
+      tl.fromTo(`#${P}-kicker`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, T);
+      tl.fromTo(`#${P}-name`, { opacity: 0, scale: 0.94, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 2.0, ease: "power3.out" }, T + 0.3);
+      tl.fromTo(`#${P}-dates`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.4, ease: "power2.out" }, T + 1.6);
+      tl.fromTo(`#${P}-rule`, { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 1.4, ease: "power2.inOut" }, T + 1.0);
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>

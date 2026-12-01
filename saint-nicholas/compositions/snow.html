@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #snow-all { position: absolute; inset: 0; }
+    #snow-far, #snow-mid, #snow-near { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #snow-near { filter: blur(3px); }
+  </style>
+  <div id="root" data-composition-id="snow" data-width="1920" data-height="1080" data-layout-ignore>
+    <div id="snow-all">
+      <svg id="snow-far" viewBox="0 0 1920 1080"></svg>
+      <svg id="snow-mid" viewBox="0 0 1920 1080"></svg>
+      <svg id="snow-near" viewBox="0 0 1920 1080"></svg>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const TOTAL = 165.94;
+      const KEYS = [[0.0, 1], [15.5, 1], [17.7, 0], [48.09, 0], [49.09, 0], [58.69, 0], [59.49, 0.9], [68.69, 0.9], [69.39, 0], [82.89, 0], [83.69, 0.7], [91.18, 0.75], [102.77, 0.8], [116.86, 0], [123.06, 0], [123.86, 0.85], [133.9, 0.15], [148.2, 1]];
+      const NS = "http://www.w3.org/2000/svg";
+      let s = 90210;
+      const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const tl = gsap.timeline({ paused: true });
+      const layers = [
+        ["#snow-far", 90, 1.2, 2.4, 0.45, 15, 22, "#c9d6ea"],
+        ["#snow-mid", 55, 2.6, 4.2, 0.7, 9, 13, "#e4ecf7"],
+        ["#snow-near", 14, 6, 10, 0.75, 5, 7.5, "#f1f5fb"],
+      ];
+      for (const [sel, n, r0, r1, op, f0, f1, col] of layers) {
+        const svg = document.querySelector(sel);
+        for (let i = 0; i < n; i++) {
+          const c = document.createElementNS(NS, "circle");
+          const x = r() * 1920;
+          c.setAttribute("r", (r0 + r() * (r1 - r0)).toFixed(2));
+          c.setAttribute("cx", x.toFixed(1));
+          c.setAttribute("cy", "-30");
+          c.setAttribute("fill", col);
+          c.setAttribute("opacity", (op * (0.5 + r() * 0.5)).toFixed(2));
+          svg.appendChild(c);
+          const fall = f0 + r() * (f1 - f0);
+          const phase = r() * fall;
+          const drift = 60 + r() * 140;
+          const reps = Math.ceil((TOTAL + phase) / fall);
+          // fall: each flake loops top to bottom a fixed number of times
+          const y0 = 1140 * (phase / fall);
+          tl.fromTo(c, { y: y0 }, { y: 1140, duration: fall - phase, ease: "none" }, 0);
+          tl.fromTo(c, { y: 0 }, { y: 1140, duration: fall, ease: "none", repeat: reps, immediateRender: false }, fall - phase);
+          // sway
+          const sway = 3 + r() * 3;
+          tl.fromTo(c, { x: -drift / 2 }, { x: drift / 2, duration: sway, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(TOTAL / sway) }, 0);
+        }
+      }
+      // strength per scene
+      tl.set("#snow-all", { opacity: KEYS[0][1] }, 0);
+      for (let i = 1; i < KEYS.length; i++) {
+        const [t, o] = KEYS[i];
+        const [pt] = KEYS[i - 1];
+        tl.to("#snow-all", { opacity: o, duration: Math.max(0.1, Math.min(0.9, t - pt)), ease: "sine.inOut" }, Math.max(pt, t - 0.9));
+      }
+      window.__timelines["snow"] = tl;
+    })();
+  </script>
+</template>

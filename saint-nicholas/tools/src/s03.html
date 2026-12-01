@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04060c; }
+    #__P__-fade, #__P__-cam { position: absolute; inset: 0; }
+    .__P__-art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #__P__-cap { position: absolute; left: 210px; bottom: 140px; font-family: "EB Garamond", serif; font-size: 32px; color: #f1d3a0;
+      text-transform: uppercase; letter-spacing: 0.32em; text-shadow: 0 0 18px rgba(255, 150, 60, 0.45); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__P__" data-width="1920" data-height="1080">
+    <div id="__P__-fade">
+      <div id="__P__-cam">
+        <svg class="__P__-art" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+          <defs>
+            <!--DEFS-->
+            <radialGradient id="__P__-nave" cx="50%" cy="60%" r="75%"><stop offset="0" stop-color="#2b1d16"/><stop offset=".5" stop-color="#120d0c"/><stop offset="1" stop-color="#050508"/></radialGradient>
+            <linearGradient id="__P__-shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c2ec" stop-opacity=".38"/><stop offset="1" stop-color="#a9c2ec" stop-opacity="0"/></linearGradient>
+            <linearGradient id="__P__-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6797"/><stop offset="1" stop-color="#1c2b48"/></linearGradient>
+            <linearGradient id="__P__-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#ffc35a"/><stop offset="1" stop-color="#fff3d0"/></linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#__P__-nave)" />
+          <g id="__P__-arches"></g>
+          <g id="__P__-shafts" style="mix-blend-mode: screen"></g>
+          <rect y="860" width="1920" height="220" fill="#0b0809" />
+          <g id="__P__-people"></g>
+          <g id="__P__-candles"></g>
+          <g id="__P__-glows" style="mix-blend-mode: screen"></g>
+          <g id="__P__-gift"><ellipse cx="0" cy="0" rx="22" ry="14" fill="#c98a3c" /><circle cx="0" cy="0" r="70" fill="url(#__P__-warm)" style="mix-blend-mode: screen" /></g>
+        </svg>
+      </div>
+      <div id="__P__-cap">Myra &middot; Bishop of Myra</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /*LIB*/
+      const D = __D__, V = __VO__;
+      const tl = gsap.timeline({ paused: true });
+      const r = rng(33);
+      const A = $(`#${P}-arches`), Sh = $(`#${P}-shafts`);
+      // pillars and tall arched windows
+      [[300, 1], [1560, 1]].forEach(([x]) => {
+        el(A, "path", { d: `M${x},200 V0 H${x + 120} V200 Z M${x},200 V880 H${x + 120} V200 Z`, fill: "#0d0a0b" });
+        el(A, "rect", { x: x + 90, y: 0, width: 30, height: 880, fill: "#2a1c14", opacity: 0.6 });
+      });
+      [[620, 120], [1180, 120]].forEach(([x, y], i) => {
+        el(A, "path", { d: `M${x},${y + 520} V${y + 110} A110,110 0 0 1 ${x + 220},${y + 110} V${y + 520} Z`, fill: `url(#${P}-glass)` });
+        el(A, "path", { d: `M${x + 110},${y} V${y + 520} M${x},${y + 260} H${x + 220} M${x},${y + 390} H${x + 220}`, stroke: "#0b0a0d", "stroke-width": 9 });
+        el(A, "path", { d: `M${x},${y + 520} V${y + 110} A110,110 0 0 1 ${x + 220},${y + 110} V${y + 520} Z`, fill: "none", stroke: "#0b0a0d", "stroke-width": 16 });
+        const s = el(Sh, "path", { d: `M${x},${y + 200} L${x + 220},${y + 200} L${x + 520},1080 L${x + 120},1080 Z`, fill: `url(#${P}-shaft)` });
+        flicker(tl, s, 0, D, 60 + i, 0.75, 1, 0.9);
+      });
+      // the bishop and a kneeling poor man
+      const Pp = $(`#${P}-people`);
+      bishop(Pp, 830, 900, 1.15, "#7a1616", "#ffae5c");
+      const poor = cloaked(Pp, 1130, 905, 0.62, "#0c0a0b", "#ffae5c");
+      poor.setAttribute("transform", "translate(1130,905) scale(-0.62,0.5)");
+      // candle rows
+      const C = $(`#${P}-candles`), G = $(`#${P}-glows`);
+      for (let i = 0; i < 26; i++) {
+        const row = i < 13 ? 0 : 1;
+        const x = row ? 1180 + (i - 13) * 46 + r() * 10 : 1240 + i * 44 + r() * 10;
+        if (x > 1820) continue;
+        const y = row ? 900 : 860, h = 40 + r() * 60;
+        el(C, "rect", { x: x - 6, y: y - h, width: 12, height: h, fill: "#d8c29a" });
+        const f = el(C, "path", { d: `M${x},${y - h - 2} c-6,-8 -5,-20 0,-28 c5,8 6,20 0,28 Z`, fill: `url(#${P}-flame)` });
+        const g = glow(G, x, y - h - 14, 140 + r() * 60, "warm", 0.6);
+        flicker(tl, g, 0, D, 200 + i, 0.45, 0.85, 0.12);
+        flicker(tl, f, 0, D, 400 + i, 0.75, 1, 0.09);
+      }
+      const big = glow(G, 1450, 760, 700, "ember", 0.9);
+      flicker(tl, big, 0, D, 5, 0.75, 1, 0.25);
+
+      frame(tl, D, `#${P}-cam`, { scale: 1.0, x: 0, y: 0 }, { scale: 1.12, x: 40, y: 30 });
+      caption(tl, `#${P}-cap`, V + 1.6, D);
+      // the gift passes quietly from the bishop's hand to the kneeling man
+      tl.set(`#${P}-gift`, { x: 980, y: 690, opacity: 0 }, 0);
+      tl.to(`#${P}-gift`, { opacity: 1, duration: 0.5, ease: "sine.out" }, V + 7.3);
+      tl.to(`#${P}-gift`, { x: 1080, y: 760, duration: 1.6, ease: "sine.inOut" }, V + 7.6);
+      window.__timelines[P] = tl;
+    })();
+  </script>
+</template>
