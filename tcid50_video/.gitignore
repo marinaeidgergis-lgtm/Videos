@@ -1,0 +1,8 @@
+# Generated / regenerable artifacts (rebuild with: node shot.js && python3 build.py)
+frames/
+audio/
+clips/
+scenes/
+manifest.json
+# Rendered video deliverable (large binary; delivered separately)
+*.mp4
